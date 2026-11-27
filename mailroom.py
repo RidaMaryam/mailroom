@@ -1,3 +1,5 @@
+import argparse
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -32,8 +34,58 @@ def count_by_group(subscribers):
     return counts
 
 
+def parse_date(text):
+    return date.fromisoformat(text)
+
+
+def count_new(subscribers, run_date, since_days):
+    start = run_date - timedelta(days=since_days)
+    count = 0
+    for subscriber in subscribers:
+        joined = parse_date(subscriber["joined_on"])
+        if start <= joined <= run_date:
+            count = count + 1
+    return count
+
+
+def next_send(run_date):
+    if run_date.month == 12:
+        first_of_next_month = date(run_date.year + 1, 1, 1)
+    else:
+        first_of_next_month = date(run_date.year, run_date.month + 1, 1)
+    days_ahead = (0 - first_of_next_month.weekday()) % 7
+    return first_of_next_month + timedelta(days=days_ahead)
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="mailroom")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    subscribers_command = commands.add_parser("subscribers")
+    subscribers_command.add_argument("--since-days", type=int)
+    subscribers_command.add_argument("--run-date")
+
+    next_send_command = commands.add_parser("next-send")
+    next_send_command.add_argument("--run-date")
+
+    args = parser.parse_args()
+
+    if args.run_date:
+        run_date = parse_date(args.run_date)
+    else:
+        run_date = date.today()
+
+    if args.command == "subscribers":
+        subscribers = read_subscribers("data/subscribers.csv")
+        print(count_subscribers(subscribers))
+        for group, count in count_by_group(subscribers).items():
+            print(f"{group}: {count}")
+        if args.since_days is not None:
+            new_count = count_new(subscribers, run_date, args.since_days)
+            print(f"{new_count} joined in the last {args.since_days} days")
+    elif args.command == "next-send":
+        print(next_send(run_date))
+
+
 if __name__ == "__main__":
-    subscribers = read_subscribers("data/subscribers.csv")
-    print(count_subscribers(subscribers))
-    for group, count in count_by_group(subscribers).items():
-        print(f"{group}: {count}")
+    main()
