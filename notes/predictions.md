@@ -11,7 +11,7 @@ When the run is over, record what actually happened under **Result** — leave t
 ## Step 0 — An empty folder that knows its rules
 
 **Prediction (before the run):**
--
+- 
 
 **Result (after the run):**
 -
@@ -21,7 +21,7 @@ When the run is over, record what actually happened under **Result** — leave t
 ## Step 1 — Count your subscribers
 
 **Prediction (before the run):**
--
+-  24 total , 8 in tea curious , 8 in gift buyers, 8 in daily drinkers
 
 **Result (after the run):**
 -
@@ -31,7 +31,9 @@ When the run is over, record what actually happened under **Result** — leave t
 ## Step 2 — Who is new, and when do we send?
 
 **Prediction (before the run):**
--
+- 9 new joiners
+- 7th December
+- send at 7th December 11:59pm
 
 **Result (after the run):**
 -
