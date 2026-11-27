@@ -57,6 +57,22 @@ def next_send(run_date):
     return first_of_next_month + timedelta(days=days_ahead)
 
 
+SUBJECT_LIMIT = 50
+
+
+def check_subject(issue_text):
+    lines = issue_text.split("\n")
+    first_line = lines[0] if lines else ""
+    if not first_line.startswith("Subject:"):
+        return ["no Subject line"]
+    subject = first_line[len("Subject:"):].strip()
+    if subject == "":
+        return ["subject is empty"]
+    if len(subject) > SUBJECT_LIMIT:
+        return ["subject is too long"]
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser(prog="mailroom")
     commands = parser.add_subparsers(dest="command", required=True)
